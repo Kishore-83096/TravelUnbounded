@@ -199,6 +199,9 @@ Content-Type: application/json
 	"destination": "Kerala",
 	"destinationCategory": "India",
 	"travelDate": "2027-06-15",
+	"numberOfPeople": "2",
+	"hotelCategory": "Deluxe",
+	"numberOfChildren": "0",
 	"message": "I would like a relaxed cultural trip with time near the backwaters."
 }
 ```
@@ -213,6 +216,9 @@ Content-Type: application/json
 | `destination` | Yes | Selected place | Must be one of the listed destinations |
 | `destinationCategory` | Yes | Region group | Must be `India` or `International` and match the destination |
 | `travelDate` | Yes | Preferred travel date | Must be a real date and cannot be in the past |
+| `numberOfPeople` | Yes | Number of travellers | Must be a whole number of at least 1 |
+| `hotelCategory` | Yes | Preferred hotel level | Must be `Standard`, `Deluxe`, or `Luxury` |
+| `numberOfChildren` | No | Number of children travelling | Whole number of 0 or more; defaults to 0 |
 | `message` | No | Extra travel requirements | Up to 2,000 characters |
 
 Supported phone country codes are `+91`, `+1`, `+44`, `+61`, and `+971`. The form sends the country code and the ten-digit number together, for example `+919876543210`.
@@ -261,6 +267,17 @@ The application does not place database credentials in the browser. The MongoDB 
 7. Start the website and submit a test enquiry.
 
 The application creates and uses an enquiry collection through the Mongoose model. The saved record includes the traveller details, destination, date, message, and created/updated time.
+
+## Assignment Assumptions And Skipped Features
+
+- Destination names, descriptions, images, and starting prices are static demonstration data. They are not live package inventory or final commercial prices.
+- The enquiry form collects a request for planning. It does not make a confirmed booking or process a payment.
+- There are no user accounts, login screens, or traveller dashboard because they were outside the Phase 1 requirement.
+- There is no admin dashboard or `GET /api/enquiry` endpoint. The required Phase 1 feature is the public `POST /api/enquiry` endpoint.
+- The application saves enquiries in MongoDB, but it does not currently send an email notification to the travel team. The success message confirms that the enquiry was received by the application.
+- The destination images are bundled in `public/images/destinations` for the demonstration. Before commercial use, replace them with images whose licence and attribution requirements are confirmed.
+
+These choices keep the project focused on the required Home, About, Destinations, Contact, API, database, and deployment flow.
 
 ## Deploying To Vercel
 

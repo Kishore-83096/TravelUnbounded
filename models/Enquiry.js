@@ -39,6 +39,26 @@ const enquirySchema = new mongoose.Schema(
       enum: ["India", "International"],
     },
 
+    numberOfPeople: {
+      type: Number,
+      required: true,
+      min: 1,
+      validate: Number.isInteger,
+    },
+
+    hotelCategory: {
+      type: String,
+      required: true,
+      enum: ["Standard", "Deluxe", "Luxury"],
+    },
+
+    numberOfChildren: {
+      type: Number,
+      required: true,
+      min: 0,
+      validate: Number.isInteger,
+    },
+
     travelDate: {
       type: Date,
       required: true,

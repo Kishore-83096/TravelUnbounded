@@ -33,10 +33,13 @@ export async function POST(request) {
       destination,
       destinationCategory,
       travelDate,
+      numberOfPeople,
+      hotelCategory,
+      numberOfChildren,
       message,
     } = body;
 
-    if ([name, email, phone, destination, destinationCategory, travelDate].some((value) =>
+    if ([name, email, phone, destination, destinationCategory, travelDate, numberOfPeople, hotelCategory].some((value) =>
       typeof value !== "string" || !value.trim()
     )) {
       return NextResponse.json(
@@ -52,6 +55,9 @@ export async function POST(request) {
     const normalizedPhone = phone.trim();
     const normalizedDestination = destination.trim();
     const normalizedTravelDate = travelDate.trim();
+    const normalizedHotelCategory = hotelCategory.trim();
+    const parsedNumberOfPeople = Number(numberOfPeople);
+    const parsedNumberOfChildren = numberOfChildren === undefined || numberOfChildren === "" ? 0 : Number(numberOfChildren);
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       return NextResponse.json(
@@ -69,6 +75,27 @@ export async function POST(request) {
     if (!hasValidPhone) {
       return NextResponse.json(
         { success: false, message: "Phone number must contain exactly 10 digits plus a valid country code." },
+        { status: 400 }
+      );
+    }
+
+    if (!/^\d+$/.test(numberOfPeople.trim()) || !Number.isInteger(parsedNumberOfPeople) || parsedNumberOfPeople < 1) {
+      return NextResponse.json(
+        { success: false, message: "Number of people must be a whole number of at least 1." },
+        { status: 400 }
+      );
+    }
+
+    if (!["Standard", "Deluxe", "Luxury"].includes(normalizedHotelCategory)) {
+      return NextResponse.json(
+        { success: false, message: "Please select a valid hotel category." },
+        { status: 400 }
+      );
+    }
+
+    if (!/^\d+$/.test(String(numberOfChildren ?? "0").trim()) || !Number.isInteger(parsedNumberOfChildren) || parsedNumberOfChildren < 0) {
+      return NextResponse.json(
+        { success: false, message: "Number of children must be a whole number of zero or more." },
         { status: 400 }
       );
     }
@@ -146,6 +173,9 @@ export async function POST(request) {
       destination: normalizedDestination,
       destinationCategory: normalizedCategory,
       travelDate: selectedDate,
+      numberOfPeople: parsedNumberOfPeople,
+      hotelCategory: normalizedHotelCategory,
+      numberOfChildren: parsedNumberOfChildren,
       message: typeof message === "string" ? message.trim() : "",
     });
 
