@@ -1,0 +1,7 @@
+import Link from "next/link";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+
+export default function AboutPage() {
+  return <><Navbar /><main><section className="page-intro"><div className="section-shell narrow-shell"><p className="eyebrow">The people behind the routes</p><h1>Travel should feel personal, not packaged.</h1><p className="lede">Travel Unbounded creates thoughtful journeys for people who want to see more, feel more, and return with stories worth keeping.</p></div></section><section className="section-shell story-grid"><div><p className="eyebrow">Our point of view</p><h2>Good travel leaves room for surprise.</h2></div><div className="story-copy"><p>We pair local perspective with careful planning, so every trip has a clear shape without losing its sense of discovery.</p><p>From a slow morning on the Kerala backwaters to a high-altitude Ladakh road, we focus on the details that make a destination feel like yours.</p><Link className="text-link" href="/contact#enquiry">Plan something meaningful <span aria-hidden="true">-&gt;</span></Link></div></section><section className="values-band"><div className="section-shell values-grid"><div><strong>01</strong><h3>Listen first</h3><p>Your pace, interests, and priorities lead the itinerary.</p></div><div><strong>02</strong><h3>Go deeper</h3><p>We look beyond the obvious to find the texture of a place.</p></div><div><strong>03</strong><h3>Travel lightly</h3><p>Considered choices help destinations stay extraordinary.</p></div></div></section></main><Footer /></>;
+}
